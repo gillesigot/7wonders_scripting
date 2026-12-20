@@ -200,7 +200,7 @@ public class GameManager
                 Type = wonder.BaseResource,
                 Quantity = 1
             };
-            player.City.AddToResourceTree(new ResourceQuantity[] { baseResource }, false, false);
+            player.City.AddToResourceTree(new ResourceQuantity[] { baseResource }, false, true);
         }
     }
 
