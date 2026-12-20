@@ -17,6 +17,8 @@ public class AIManager
     public bool WonderFocused { get; set; }
     // At wonder/card built, AI can trade if missing resource.
     public bool TradeAbility { get; set; }
+    // Compute opportunity cost before picking a card.
+    public bool AdvancedThinking { get; set; }
     #endregion
 
     // Used to define the different actions AI could perform.
@@ -49,6 +51,7 @@ public class AIManager
         this.RandomDiscard = false;
         this.WonderFocused = false;
         this.TradeAbility = false;
+        this.AdvancedThinking = false;
         this.GM = GameManager.Instance();
     }
 
@@ -63,6 +66,13 @@ public class AIManager
             Action = Action.DISCARD,
             CardToPlay = this.Player.Hand[0]
         };
+
+        if (this.AdvancedThinking)
+        {
+            UnityEngine.Debug.Log("Using Sun Tzu I advanced thinking.");
+            // TODO: add algorithm
+            return choice;
+        }
 
         List<Card> buildableCards = this.GetBuildableCards();
 
