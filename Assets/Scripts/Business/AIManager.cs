@@ -69,9 +69,8 @@ public class AIManager
 
         if (this.AdvancedThinking)
         {
-            UnityEngine.Debug.Log("Using Sun Tzu I advanced thinking.");
-            // TODO: add algorithm
-            return choice;
+            BrainManager brain = new BrainManager(this.Player, this.GM);
+            return brain.GetChoice();
         }
 
         List<Card> buildableCards = this.GetBuildableCards();

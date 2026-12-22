@@ -230,7 +230,7 @@ public class GameManager
                         p.AI.WonderFocused = true;
                         p.AI.TradeAbility = true;
                         break;
-                    case 3: // Hard - Algo Sun Tzu I
+                    case 3: // Hard - compute opportunity cost
                         p.AI.AdvancedThinking = true;
                         break;
                 }
